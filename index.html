@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设计师作品集 - 首页</title>
+    <script>
+        // 立即执行以避免主题切换闪烁
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏横幅 -->
+    <section class="hero">
+        <!-- 动态背景容器 -->
+        <div class="hero-bg-container">
+            <!-- 基底层 -->
+            <div class="hero-bg-base"></div>
+            <!-- 云朵层 -->
+            <div class="clouds-container">
+                <div class="cloud cloud-1" data-cloud="1">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-2" data-cloud="2">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-3" data-cloud="3">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-4" data-cloud="4">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-5" data-cloud="5">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-6" data-cloud="6">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+                <div class="cloud cloud-7" data-cloud="7">
+                    <div class="cloud-part part-1"></div>
+                    <div class="cloud-part part-2"></div>
+                    <div class="cloud-part part-3"></div>
+                    <div class="cloud-part part-4"></div>
+                    <div class="cloud-part part-5"></div>
+                </div>
+            </div>
+            <!-- 光影晕染 -->
+            <div class="hero-glow glow-left"></div>
+            <div class="hero-glow glow-right"></div>
+            <div class="hero-glow glow-top-left"></div>
+            <div class="hero-glow glow-bottom-right"></div>
+            <!-- 粒子层 -->
+            <div class="hero-particles">
+                <div class="particle" style="animation-delay: 0s;"></div>
+                <div class="particle" style="animation-delay: 1s;"></div>
+                <div class="particle" style="animation-delay: 2s;"></div>
+                <div class="particle" style="animation-delay: 3s;"></div>
+                <div class="particle" style="animation-delay: 4s;"></div>
+                <div class="particle" style="animation-delay: 5s;"></div>
+                <div class="particle" style="animation-delay: 6s;"></div>
+                <div class="particle" style="animation-delay: 7s;"></div>
+                <div class="particle" style="animation-delay: 8s;"></div>
+                <div class="particle" style="animation-delay: 9s;"></div>
+                <div class="particle" style="animation-delay: 10s;"></div>
+                <div class="particle" style="animation-delay: 11s;"></div>
+            </div>
+            <!-- 流线装饰 -->
+            <div class="hero-lines">
+                <div class="flow-line line-1"></div>
+                <div class="flow-line line-2"></div>
+                <div class="flow-line line-3"></div>
+            </div>
+            <!-- 星星背景层 - 深色模式显示 -->
+            <div class="hero-stars">
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star shining"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star shining"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title fade-in">张设计师</h1>
+            <p class="hero-subtitle fade-in">Visual Designer / Creative Director</p>
+            <p class="hero-slogan fade-in">设计是解决问题的艺术</p>
+            <p class="hero-description fade-in">专注于品牌视觉设计、UI/UX设计与插画创作，致力于用设计创造价值</p>
+            <a href="portfolio.html" class="btn fade-in">查看作品集</a>
+        </div>
+        <div class="hero-scroll">
+            <span>向下滚动</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- 个人形象介绍 -->
+    <section class="about-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-image fade-in">
+                    <img data-src="images/人物.a.webp" alt="个人形象">
+                </div>
+                <div class="intro-text fade-in">
+                    <h2>张设计师</h2>
+                    <p class="intro-title">资深视觉设计师 / 创意总监</p>
+                    <div class="intro-tags">
+                        <span>品牌视觉设计</span>
+                        <span>UI/UX设计</span>
+                        <span>插画创作</span>
+                    </div>
+                    <p class="intro-paragraph">
+                        拥有8年专业设计经验，曾服务于多家知名企业，涵盖科技、金融、电商等多个领域。
+                    </p>
+                    <p class="intro-paragraph">
+                        我的设计理念是：好的设计不仅要美观，更要解决问题。每一个项目，我都致力于找到最适合的视觉解决方案，创造兼具美感与实用性的作品。
+                    </p>
+                    <p class="intro-paragraph">
+                        擅长将品牌理念转化为独特的视觉语言，注重细节把控，追求极致的用户体验。
+                    </p>
+                    <a href="about.html" class="btn btn-outline">了解更多</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选作品预览 -->
+    <section class="featured-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>精选作品</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="works-grid">
+                <div class="work-card fade-in" data-work-id="work1">
+                    <img data-src="images/视觉.webp" alt="品牌视觉识别系统" class="work-image">
+                    <div class="work-info">
+                        <h3>品牌视觉识别系统</h3>
+                        <span class="work-category">品牌视觉设计</span>
+                    </div>
+                </div>
+                <div class="work-card fade-in" data-work-id="work3">
+                    <img data-src="images/商品.a(1).jpg" alt="电商App界面设计" class="work-image">
+                    <div class="work-info">
+                        <h3>电商App界面设计</h3>
+                        <span class="work-category">UI界面设计</span>
+                    </div>
+                </div>
+                <div class="work-card fade-in" data-work-id="work4">
+                    <img data-src="images/3.a.webp" alt="自然风景插画" class="work-image">
+                    <div class="work-info">
+                        <h3>自然风景插画</h3>
+                        <span class="work-category">手绘插画设计</span>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="portfolio.html" class="btn btn-outline">查看全部作品</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 作品详情弹窗 -->
+    <div class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close">×</button>
+            <div class="modal-content">
+                <img src="" alt="作品详情" class="modal-image">
+                <h3></h3>
+                <span class="category"></span>
+                <div class="description"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+}
+
+.hero-slogan {
+    font-size: 28px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+.about-intro {
+    padding: 100px 0;
+}
+
+.intro-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: auto;
+    max-width: 350px;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+}
+
+.intro-image:hover img {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+.intro-text h2 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.intro-title {
+    color: var(--accent-color);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.intro-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.intro-tags span {
+    background-color: rgba(94, 114, 139, 0.1);
+    color: var(--accent-color);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.intro-paragraph {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.intro-text .btn {
+    margin-top: 20px;
+}
+
+.featured-works {
+    padding: 100px 0;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.work-card {
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+}
+
+.work-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.work-card:hover .work-image {
+    transform: scale(1.05);
+}
+
+.work-info {
+    padding: 20px;
+}
+
+.work-info h3 {
+    color: var(--text-primary);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.work-category {
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+.view-all {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 40px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .hero-slogan {
+        font-size: 22px;
+    }
+    
+    .intro-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .intro-image img {
+        margin: 0 auto;
+        display: block;
+    }
+    
+    .intro-tags {
+        justify-content: center;
+    }
+    
+    .works-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    
+    .work-image {
+        height: 200px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>

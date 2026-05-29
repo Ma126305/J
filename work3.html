@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商App界面设计 - 张设计师</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .work-detail-page {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .work-layout {
+            display: flex;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .work-main {
+            flex: 2;
+        }
+
+        .work-hero {
+            margin-bottom: 30px;
+        }
+
+        .work-hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-info-bar {
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+
+        .work-info-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .work-tag {
+            padding: 6px 16px;
+            background-color: rgba(94, 114, 139, 0.1);
+            color: var(--accent-color);
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .work-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.1);
+        }
+
+        .work-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .work-section h3 {
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .work-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .work-section:last-child p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .work-layout {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .work-sidebar {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html" class="active">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <main class="work-detail-page">
+        <div class="container">
+            <div class="work-layout">
+                <!-- 左侧边栏 -->
+                <aside class="work-sidebar">
+                    <!-- 作品主视觉大图 -->
+                    <div class="work-hero">
+                        <img data-src="images/商品.a(1).jpg" alt="电商App界面设计">
+                    </div>
+
+                    <!-- 作品基础信息栏 -->
+                    <div class="work-info-bar">
+                        <div class="work-info-content">
+                            <div class="info-item">
+                                <span class="info-label">作品名称</span>
+                                <span class="info-value">电商App界面设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">创作年份</span>
+                                <span class="info-value">2024</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">设计分类</span>
+                                <span class="info-value">UI界面设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">使用软件</span>
+                                <span class="info-value">Figma, Adobe XD</span>
+                            </div>
+                        </div>
+                        <div class="work-tags">
+                            <span class="work-tag">UI设计</span>
+                            <span class="work-tag">移动应用</span>
+                            <span class="work-tag">电商平台</span>
+                            <span class="work-tag">用户体验</span>
+                        </div>
+                    </div>
+
+                    <!-- 导航按钮 -->
+                    <div class="navigation-buttons">
+                        <a href="work2.html" class="nav-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H6m0 0l7-7m-7 7l7 7"/></svg>
+                            上一个作品
+                        </a>
+                        <a href="work4.html" class="nav-btn">
+                            下一个作品
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14m0 0l-7 7m7-7l-7-7"/></svg>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <article class="work-main">
+                    <!-- 项目背景介绍 -->
+                    <section class="work-section">
+                        <h3>项目背景介绍</h3>
+                        <p>本项目为一家新兴电商平台设计移动端应用界面。客户希望打造一款用户体验出色、视觉设计现代的购物App，以提升用户转化率和留存率。</p>
+                        <p>目标用户主要是年轻消费者，注重购物体验的便捷性和视觉美感。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20shopping%20app%20interface%20design%20smartphone%20mockup&image_size=landscape_16_9" alt="项目场景" class="section-image">
+                    </section>
+
+                    <!-- 设计初衷与理念 -->
+                    <section class="work-section">
+                        <h3>设计初衷与理念</h3>
+                        <p>设计灵感来源于现代电商平台的简洁风格，注重用户体验和视觉舒适度。采用清晰的信息层级和直观的交互方式，让用户能够快速找到所需商品。</p>
+                        <p>视觉表达方向注重简约现代，通过柔和的色彩搭配和舒适的留白，营造愉悦的购物氛围。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=modern%20e-commerce%20shopping%20interface%20clean%20UI%20design&image_size=landscape_16_9" alt="设计灵感" class="section-image">
+                    </section>
+
+                    <!-- 创作思路解析 -->
+                    <section class="work-section">
+                        <h3>创作思路解析</h3>
+                        <p><strong>构图逻辑：</strong>采用卡片式布局，信息分区清晰，便于用户快速浏览和选择。</p>
+                        <p><strong>配色逻辑：</strong>选用柔和的暖色调作为主色调，配合中性色，营造温馨舒适的购物氛围。</p>
+                        <p><strong>排版逻辑：</strong>字体层级分明，关键信息突出显示，提升信息获取效率。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20app%20UI%20screens%20shopping%20interface%20multiple%20pages&image_size=landscape_16_9" alt="界面设计展示" class="section-image">
+                    </section>
+
+                    <!-- 细节设计解析 -->
+                    <section class="work-section">
+                        <h3>细节设计解析</h3>
+                        <p><strong>图形优化：</strong>图标设计简洁统一，增强视觉识别性和操作直观性。</p>
+                        <p><strong>字体搭配：</strong>选择易读性强的无衬线字体，确保在小屏幕上也能清晰阅读。</p>
+                        <p><strong>视觉层级：</strong>通过卡片阴影和间距建立清晰的视觉层次，提升界面深度感。</p>
+                    </section>
+
+                    <!-- 成品展示区域 -->
+                    <section class="work-section">
+                        <h3>成品展示</h3>
+                        <div class="gallery-grid">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20app%20UI%20design%20shopping%20homepage%20clean%20modern&image_size=portrait_4_3" alt="首页界面">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20app%20product%20detail%20page%20UI%20design%20e-commerce&image_size=portrait_4_3" alt="商品详情">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20app%20shopping%20cart%20UI%20design%20clean%20interface&image_size=portrait_4_3" alt="购物车">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=mobile%20app%20profile%20page%20UI%20design%20modern%20minimalist&image_size=portrait_4_3" alt="个人中心">
+                        </div>
+                    </section>
+
+                    <!-- 总结与落地效果 -->
+                    <section class="work-section">
+                        <h3>总结与落地效果</h3>
+                        <p>本项目成功设计了一套完整的电商App界面，包含首页、商品列表、商品详情、购物车和个人中心等核心页面。设计风格现代简约，用户体验流畅直观。</p>
+                        <p>项目交付后，客户反馈良好，用户测试显示界面易用性高，视觉效果获得好评，为产品上线奠定了坚实基础。</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

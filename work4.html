@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然风景插画 - 张设计师</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .work-detail-page {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .work-layout {
+            display: flex;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .work-main {
+            flex: 2;
+        }
+
+        .work-hero {
+            margin-bottom: 30px;
+        }
+
+        .work-hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-info-bar {
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+
+        .work-info-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .work-tag {
+            padding: 6px 16px;
+            background-color: rgba(94, 114, 139, 0.1);
+            color: var(--accent-color);
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .work-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.1);
+        }
+
+        .work-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .work-section h3 {
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .work-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .work-section:last-child p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .work-layout {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .work-sidebar {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html" class="active">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <main class="work-detail-page">
+        <div class="container">
+            <div class="work-layout">
+                <!-- 左侧边栏 -->
+                <aside class="work-sidebar">
+                    <!-- 作品主视觉大图 -->
+                    <div class="work-hero">
+                        <img data-src="images/3.a.webp" alt="自然风景插画">
+                    </div>
+
+                    <!-- 作品基础信息栏 -->
+                    <div class="work-info-bar">
+                        <div class="work-info-content">
+                            <div class="info-item">
+                                <span class="info-label">作品名称</span>
+                                <span class="info-value">自然风景插画</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">创作年份</span>
+                                <span class="info-value">2024</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">设计分类</span>
+                                <span class="info-value">手绘插画设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">使用软件</span>
+                                <span class="info-value">Procreate, Adobe Photoshop</span>
+                            </div>
+                        </div>
+                        <div class="work-tags">
+                            <span class="work-tag">插画设计</span>
+                            <span class="work-tag">自然风景</span>
+                            <span class="work-tag">手绘艺术</span>
+                            <span class="work-tag">数字绘画</span>
+                        </div>
+                    </div>
+
+                    <!-- 导航按钮 -->
+                    <div class="navigation-buttons">
+                        <a href="work3.html" class="nav-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H6m0 0l7-7m-7 7l7 7"/></svg>
+                            上一个作品
+                        </a>
+                        <a href="work5.html" class="nav-btn">
+                            下一个作品
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14m0 0l-7 7m7-7l-7-7"/></svg>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <article class="work-main">
+                    <!-- 项目背景介绍 -->
+                    <section class="work-section">
+                        <h3>项目背景介绍</h3>
+                        <p>本项目是一幅个人艺术创作的自然风景插画。旨在通过细腻的笔触和柔和的色彩，展现大自然的宁静与美好，传递人与自然和谐共处的理念。</p>
+                        <p>作品可用于书籍插图、装饰画、品牌包装等多种场景，具有广泛的应用价值。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=beautiful%20natural%20landscape%20mountains%20forest%20river%20peaceful&image_size=landscape_16_9" alt="创作灵感" class="section-image">
+                    </section>
+
+                    <!-- 设计初衷与理念 -->
+                    <section class="work-section">
+                        <h3>设计初衷与理念</h3>
+                        <p>设计灵感来源于对大自然的热爱和向往。通过描绘山川、森林、河流等自然元素，表达对宁静生活的追求和对自然之美的赞美。</p>
+                        <p>视觉表达方向注重柔和温暖，采用淡雅的粉彩色调，营造温馨治愈的视觉感受。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=soft%20pastel%20watercolor%20landscape%20painting%20peaceful%20nature&image_size=landscape_16_9" alt="设计灵感" class="section-image">
+                    </section>
+
+                    <!-- 创作思路解析 -->
+                    <section class="work-section">
+                        <h3>创作思路解析</h3>
+                        <p><strong>构图逻辑：</strong>采用经典的风景构图，前景、中景、背景层次分明，营造深远的空间感。</p>
+                        <p><strong>配色逻辑：</strong>选用柔和的粉彩色系，模拟清晨或傍晚的柔和光线，营造温馨浪漫的氛围。</p>
+                        <p><strong>排版逻辑：</strong>画面元素分布均衡，视觉焦点集中在画面中心，引导观众视线自然流动。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=watercolor%20painting%20process%20brush%20strokes%20artistic%20creation&image_size=landscape_16_9" alt="创作过程展示" class="section-image">
+                    </section>
+
+                    <!-- 细节设计解析 -->
+                    <section class="work-section">
+                        <h3>细节设计解析</h3>
+                        <p><strong>图形优化：</strong>手绘笔触细腻自然，保留手绘质感的同时确保画面清晰度。</p>
+                        <p><strong>色彩搭配：</strong>色彩过渡自然柔和，通过微妙的色调变化表现光影效果。</p>
+                        <p><strong>视觉层级：</strong>通过色彩明暗和细节丰富度建立清晰的画面层次。</p>
+                    </section>
+
+                    <!-- 成品展示区域 -->
+                    <section class="work-section">
+                        <h3>成品展示</h3>
+                        <div class="gallery-grid">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=hand%20drawn%20mountain%20landscape%20illustration%20soft%20colors&image_size=landscape_4_3" alt="山峦细节">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=hand%20drawn%20forest%20illustration%20detailed%20trees&image_size=landscape_4_3" alt="森林细节">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=hand%20drawn%20river%20illustration%20flowing%20water&image_size=landscape_4_3" alt="河流细节">
+                        </div>
+                    </section>
+
+                    <!-- 总结与落地效果 -->
+                    <section class="work-section">
+                        <h3>总结与落地效果</h3>
+                        <p>本作品成功创作了一幅温馨治愈的自然风景插画。画面细腻柔和，色彩和谐温暖，有效地传达了自然之美和宁静的氛围。</p>
+                        <p>作品获得了良好的反响，已被应用于多个项目中，包括书籍插图、文创产品等，展现了广泛的应用价值。</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

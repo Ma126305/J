@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业画册设计 - 张设计师</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .work-detail-page {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .work-layout {
+            display: flex;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .work-main {
+            flex: 2;
+        }
+
+        .work-hero {
+            margin-bottom: 30px;
+        }
+
+        .work-hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-info-bar {
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+
+        .work-info-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .work-tag {
+            padding: 6px 16px;
+            background-color: rgba(94, 114, 139, 0.1);
+            color: var(--accent-color);
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .work-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.1);
+        }
+
+        .work-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .work-section h3 {
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .work-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .work-section:last-child p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .work-layout {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .work-sidebar {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html" class="active">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <main class="work-detail-page">
+        <div class="container">
+            <div class="work-layout">
+                <!-- 左侧边栏 -->
+                <aside class="work-sidebar">
+                    <!-- 作品主视觉大图 -->
+                    <div class="work-hero">
+                        <img data-src="images/画册.webp" alt="企业画册设计">
+                    </div>
+
+                    <!-- 作品基础信息栏 -->
+                    <div class="work-info-bar">
+                        <div class="work-info-content">
+                            <div class="info-item">
+                                <span class="info-label">作品名称</span>
+                                <span class="info-value">企业画册设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">创作年份</span>
+                                <span class="info-value">2024</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">设计分类</span>
+                                <span class="info-value">品牌视觉设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">使用软件</span>
+                                <span class="info-value">Adobe InDesign, Illustrator</span>
+                            </div>
+                        </div>
+                        <div class="work-tags">
+                            <span class="work-tag">画册设计</span>
+                            <span class="work-tag">企业宣传</span>
+                            <span class="work-tag">品牌形象</span>
+                            <span class="work-tag">平面设计</span>
+                        </div>
+                    </div>
+
+                    <!-- 导航按钮 -->
+                    <div class="navigation-buttons">
+                        <a href="work4.html" class="nav-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H6m0 0l7-7m-7 7l7 7"/></svg>
+                            上一个作品
+                        </a>
+                        <a href="work6.html" class="nav-btn">
+                            下一个作品
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14m0 0l-7 7m7-7l-7-7"/></svg>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <article class="work-main">
+                    <!-- 项目背景介绍 -->
+                    <section class="work-section">
+                        <h3>项目背景介绍</h3>
+                        <p>本项目为一家金融服务企业设计企业宣传画册。客户希望通过专业的画册设计，展示企业实力、业务范围和企业文化，提升品牌形象。</p>
+                        <p>目标受众主要是企业客户和合作伙伴，需要传达专业、可靠、创新的品牌形象。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20finance%20office%20professional%20business%20environment&image_size=landscape_16_9" alt="项目场景" class="section-image">
+                    </section>
+
+                    <!-- 设计初衷与理念 -->
+                    <section class="work-section">
+                        <h3>设计初衷与理念</h3>
+                        <p>设计灵感来源于金融行业的专业严谨与现代科技的创新精神。采用简洁现代的设计风格，通过清晰的信息层级和专业的视觉语言，展现企业的实力与信誉。</p>
+                        <p>视觉表达方向注重专业稳重，同时融入现代设计元素，使画册既传统又不失活力。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20design%20professional%20layout%20elegant&image_size=landscape_16_9" alt="设计灵感" class="section-image">
+                    </section>
+
+                    <!-- 创作思路解析 -->
+                    <section class="work-section">
+                        <h3>创作思路解析</h3>
+                        <p><strong>构图逻辑：</strong>采用模块化网格布局，信息分区清晰，便于阅读和理解。</p>
+                        <p><strong>配色逻辑：</strong>选用稳重的深蓝色作为主色调，配合金色点缀，营造专业高端的视觉感受。</p>
+                        <p><strong>排版逻辑：</strong>字体层级分明，留白适度，确保信息传达的清晰性和舒适性。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20spread%20professional%20layout%20finance%20industry&image_size=landscape_16_9" alt="画册设计展示" class="section-image">
+                    </section>
+
+                    <!-- 细节设计解析 -->
+                    <section class="work-section">
+                        <h3>细节设计解析</h3>
+                        <p><strong>图形优化：</strong>图表和数据可视化设计简洁清晰，便于快速理解复杂信息。</p>
+                        <p><strong>字体搭配：</strong>选择专业的无衬线字体，中英文搭配协调统一，提升阅读体验。</p>
+                        <p><strong>视觉层级：</strong>通过色彩对比、字号变化和空间留白，建立清晰的信息层级关系。</p>
+                    </section>
+
+                    <!-- 成品展示区域 -->
+                    <section class="work-section">
+                        <h3>成品展示</h3>
+                        <div class="gallery-grid">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20cover%20design%20professional%20modern&image_size=landscape_4_3" alt="画册封面">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20inner%20pages%20layout%20clean%20grid&image_size=landscape_4_3" alt="内页设计">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20infographic%20design%20data%20visualization&image_size=landscape_4_3" alt="信息图表">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=corporate%20brochure%20back%20cover%20design%20professional&image_size=landscape_4_3" alt="封底设计">
+                        </div>
+                    </section>
+
+                    <!-- 总结与落地效果 -->
+                    <section class="work-section">
+                        <h3>总结与落地效果</h3>
+                        <p>本项目成功设计了一套专业的企业宣传画册，涵盖封面、内页、信息图表等多个部分。设计风格现代专业，信息传达清晰有效。</p>
+                        <p>画册印刷出品后获得了客户的高度认可，有效地提升了企业的品牌形象和专业度，为企业的市场推广提供了有力支持。</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

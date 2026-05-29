@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学管理后台系统 - 张设计师</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .work-detail-page {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .work-layout {
+            display: flex;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .work-main {
+            flex: 2;
+        }
+
+        .work-hero {
+            margin-bottom: 30px;
+        }
+
+        .work-hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-info-bar {
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+
+        .work-info-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .work-tag {
+            padding: 6px 16px;
+            background-color: rgba(94, 114, 139, 0.1);
+            color: var(--accent-color);
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .work-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.1);
+        }
+
+        .work-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .work-section h3 {
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .work-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .work-section:last-child p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(94, 114, 139, 0.2);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .work-layout {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .work-sidebar {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html" class="active">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <main class="work-detail-page">
+        <div class="container">
+            <div class="work-layout">
+                <!-- 左侧边栏 -->
+                <aside class="work-sidebar">
+                    <!-- 作品主视觉大图 -->
+                    <div class="work-hero">
+                        <img data-src="images/发布会.webp" alt="大学管理后台系统">
+                    </div>
+
+                    <!-- 作品基础信息栏 -->
+                    <div class="work-info-bar">
+                        <div class="work-info-content">
+                            <div class="info-item">
+                                <span class="info-label">作品名称</span>
+                                <span class="info-value">大学管理后台系统</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">创作年份</span>
+                                <span class="info-value">2024</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">设计分类</span>
+                                <span class="info-value">后台系统设计</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">使用软件</span>
+                                <span class="info-value">Figma, Photoshop</span>
+                            </div>
+                        </div>
+                        <div class="work-tags">
+                            <span class="work-tag">高校管理</span>
+                            <span class="work-tag">后台系统</span>
+                            <span class="work-tag">教育信息化</span>
+                            <span class="work-tag">UI设计</span>
+                        </div>
+                    </div>
+
+                    <!-- 导航按钮 -->
+                    <div class="navigation-buttons">
+                        <a href="work1.html" class="nav-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H6m0 0l7-7m-7 7l7 7"/></svg>
+                            上一个作品
+                        </a>
+                        <a href="work3.html" class="nav-btn">
+                            下一个作品
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14m0 0l-7 7m7-7l-7-7"/></svg>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <article class="work-main">
+                    <!-- 项目背景介绍 -->
+                    <section class="work-section">
+                        <h3>项目背景介绍</h3>
+                        <p>智慧校园综合管理系统是为某重点大学打造的一站式信息化管理平台，旨在整合学校各类业务系统，实现数据互通和高效管理。系统涵盖教师人事管理、学生管理、教学教务管理、科研项目管理、收费资助管理、后勤资产管理等六大核心模块。</p>
+                        <p>系统采用左右分栏布局，左侧为树形导航菜单，右侧为功能操作区，支持高级搜索筛选、数据可视化图表、批量操作等功能。登录页面采用简约大气的设计风格，以山水风景为背景，营造宁静专业的视觉感受。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=university%20campus%20landscape%20misty%20mountains%20morning%20fog&image_size=landscape_16_9" alt="智慧校园" class="section-image">
+                    </section>
+
+                    <!-- 设计初衷与理念 -->
+                    <section class="work-section">
+                        <h3>设计初衷与理念</h3>
+                        <p>设计灵感来源于"智慧教育"的理念，采用蓝色作为主色调，搭配白色和浅灰色，营造专业、清新、现代的视觉感受。登录页采用云雾山水作为背景，传递宁静、智慧、包容的教育精神。</p>
+                        <p>核心设计理念是"高效管理，数据驱动"，通过清晰的信息架构、直观的操作流程和丰富的数据可视化，帮助管理员快速获取关键信息，做出科学决策。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=smart%20education%20technology%20concept%20digital%20interface%20blue&image_size=landscape_16_9" alt="设计灵感" class="section-image">
+                    </section>
+
+                    <!-- 创作思路解析 -->
+                    <section class="work-section">
+                        <h3>创作思路解析</h3>
+                        <p><strong>架构设计：</strong>采用六大核心模块架构：学生管理、教师人事管理、教学教务管理、科研项目管理、收费资助管理、后勤资产管理，模块间数据互通，形成完整的校园管理生态。</p>
+                        <p><strong>视觉设计：</strong>主色调采用深蓝色(#1E73BE)，搭配白色背景和浅灰色分隔线，形成清晰的视觉层次。顶部导航栏固定显示，左侧树形菜单支持多级展开，右侧内容区支持Tab切换。</p>
+                        <p><strong>交互设计：</strong>数据表格支持高级筛选、批量导入导出、行内编辑和状态标签展示。数据可视化采用环形图、柱状图、折线图等多种形式，支持数据钻取和趋势分析。</p>
+                        <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=university%20admin%20dashboard%20blue%20theme%20data%20charts%20tables&image_size=landscape_16_9" alt="后台设计展示" class="section-image">
+                    </section>
+
+                    <!-- 细节设计解析 -->
+                    <section class="work-section">
+                        <h3>细节设计解析</h3>
+                        <p><strong>登录页设计：</strong>采用云雾山水背景，左侧展示系统Logo和理念标语，右侧为登录表单，包含账号、密码、验证码输入框，支持记住账号和忘记密码功能。</p>
+                        <p><strong>教师人事管理：</strong>支持高级筛选（教工号、姓名、所属部门等），表格展示教师基本信息，包含入职时间、职称、联系方式等字段，支持新增、导入、导出、调动等操作。</p>
+                        <p><strong>科研项目管理：</strong>数据可视化仪表盘展示项目总数、在研项目、结题项目、科研经费等核心指标，支持项目分类筛选和趋势分析图表。</p>
+                        <p><strong>课程排课管理：</strong>学期统筹设置与课程/教室资源库联动，支持课程批量添加和课时统计，教室状态实时显示占用情况。</p>
+                        <p><strong>首页数据概览：</strong>展示全校核心数据指标（在校生总数、教职工总数、班级/专业数、课程总数、经费总额、科研项目数），包含师生人数年度趋势图表、待办审批事项列表和近期教学安排。</p>
+                        <p><strong>系统设置：</strong>学校基础信息配置（名称、办学性质、地址、联系方式等）、角色权限管理、系统账号管理、后台登录封面设置等功能。</p>
+                        <p><strong>成绩学籍管理：</strong>支持按学期/学院/年级/课程筛选，统计参考人次、课程通过率、平均绩点等指标，展示学籍状态分布（正常在校、休学、复学、退学等）。</p>
+                    </section>
+
+                    <!-- 成品展示区域 -->
+                    <section class="work-section">
+                        <h3>成品展示</h3>
+                        <div class="gallery-grid">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=university%20login%20page%20elegant%20misty%20mountains%20background%20login%20form%20blue%20theme&image_size=landscape_4_3" alt="登录页面">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=university%20admin%20dashboard%20overview%20statistics%20cards%20charts%20blue%20theme&image_size=landscape_4_3" alt="首页数据概览">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=employee%20management%20system%20admin%20panel%20user%20list%20table%20blue%20theme&image_size=landscape_4_3" alt="教师人事管理">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=research%20project%20management%20dashboard%20data%20visualization%20charts%20analytics&image_size=landscape_4_3" alt="科研项目管理">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=course%20scheduling%20management%20system%20classroom%20allocation%20table%20admin&image_size=landscape_4_3" alt="课程排课管理">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=student%20grades%20management%20system%20academic%20records%20statistics%20charts&image_size=landscape_4_3" alt="成绩学籍管理">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=fee%20management%20system%20finance%20dashboard%20bar%20charts%20statistics&image_size=landscape_4_3" alt="收费资助管理">
+                            <img data-src="https://neeko-copilot.bytedance.net/api/text2image?prompt=system%20settings%20admin%20panel%20configuration%20form%20blue%20theme&image_size=landscape_4_3" alt="系统设置">
+                        </div>
+                    </section>
+
+                    <!-- 总结与落地效果 -->
+                    <section class="work-section">
+                        <h3>总结与落地效果</h3>
+                        <p>智慧校园综合管理系统成功整合了六大核心模块，实现了学生、教师、教务、科研、财务、后勤的统一管理。设计上采用蓝色主调配合白色背景，营造专业清新的视觉体验，左侧树形导航提供清晰的功能入口，右侧内容区展示丰富的数据和操作界面。</p>
+                        <p>系统上线运行一年来，学校各部门协同效率提升40%，数据统计报表生成时间从原来的2小时缩短至5分钟，教师信息维护准确率达到99.8%，获得了校级信息化建设优秀项目奖。</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

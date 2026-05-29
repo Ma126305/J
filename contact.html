@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设计师作品集 - 联系</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">DESIGNER</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="portfolio.html">作品集</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="contact.html" class="active">联系</a></li>
+            </ul>
+            <button class="theme-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面内容 -->
+    <main class="contact-page">
+        <div class="container">
+            <!-- 页面标题 -->
+            <div class="section-title">
+                <h2>联系我</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="contact-content">
+                <!-- 联系方式区域 -->
+                <div class="contact-info fade-in">
+                    <h3>期待与您合作</h3>
+                    <p>如果您有设计需求或合作意向，欢迎随时与我联系。我将尽快回复您。</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <span class="label">邮箱</span>
+                                <span class="value">design@example.com</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <span class="label">微信</span>
+                                <span class="value">Designer_Studio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 微信二维码 -->
+                    <div class="qr-code-section">
+                        <div class="qr-code">
+                            <img data-src="images/二维码.jpg" alt="微信二维码">
+                        </div>
+                        <p>扫码添加微信</p>
+                    </div>
+
+                    <!-- 社交平台 -->
+                    <div class="social-links">
+                        <h4>关注我</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" title="脸书">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="#" class="social-icon" title="微博">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.739 5.443zM9.05 17.219c-.384.516-1.208.884-2.054.879-1.803-.01-3.26-1.505-3.27-3.309-.009-1.805 1.446-3.284 3.25-3.279 1.21.01 2.126.648 2.531 1.629.14.324.203.68.141 1.033-.099.579-.462 1.096-.977 1.447-.138.086-.297.141-.458.17zm1.048-3.028c.033-.259-.041-.517-.201-.712-.162-.198-.399-.309-.63-.312-.231-.003-.469.089-.631.261-.162.172-.216.409-.183.64.034.259.133.502.286.676.15.17.36.276.576.279.215.003.422-.078.579-.226.158-.147.244-.344.241-.541zm8.591 1.899c-.275.366-.868.632-1.469.628-1.281-.008-2.312-1.076-2.319-2.357-.007-1.281 1.014-2.32 2.295-2.328 1.281-.008 2.312 1.076 2.319 2.357.007 1.281-1.014 2.32-2.295 2.328zm-.011-3.039c-.024-.183-.09-.36-.201-.51-.112-.15-.269-.267-.452-.331-.183-.064-.386-.064-.569-.002-.183.062-.339.179-.451.329-.112.15-.179.327-.155.51.024.183.091.36.201.51.112.15.269.267.452.331.183.064.386.064.569.002.183-.062.339-.179.451-.329.112-.15.179-.327.155-.51z"/></svg>
+                            </a>
+                            <a href="#" class="social-icon" title="微信">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c4.801 0 8.692-3.287 8.692-7.341 0-4.055-3.891-7.339-8.692-7.339zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.446.682-4.66 1.833-1.215 1.152-1.89 2.772-1.838 4.57.052 1.798.682 3.447 1.833 4.66 1.152 1.215 2.772 1.89 4.57 1.838 1.798-.052 3.447-.682 4.66-1.833 1.215-1.152 1.89-2.772 1.838-4.57-.052-1.798-.682-3.447-1.833-4.66-1.15-1.215-2.77-1.89-4.569-1.838zm-2.53 3.274c.529 0 .957.438.957.977a.966.966 0 01-.957.978.966.966 0 01-.957-.978c0-.539.428-.977.957-.977zm4.844 0c.529 0 .957.438.957.977a.966.966 0 01-.957.978.966.966 0 01-.957-.978c0-.539.428-.977.957-.977z"/></svg>
+                            </a>
+                            <a href="#" class="social-icon" title="站酷">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 留言表单区域 -->
+                <div class="contact-form fade-in">
+                    <h3>商务留言</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">姓名 *</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="form-error">请输入姓名</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱 *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="form-error">请输入有效的邮箱地址</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">合作需求 *</label>
+                            <textarea id="message" name="message" required placeholder="请描述您的设计需求..."></textarea>
+                            <span class="form-error">请输入合作需求</span>
+                        </div>
+                        <button type="submit" class="btn">提交留言</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 成功提示弹窗 -->
+    <div class="success-modal">
+        <div class="check-icon">✓</div>
+        <h3>提交成功</h3>
+        <p>感谢您的留言，我将尽快与您联系！</p>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2024 张设计师. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="about.html">关于</a>
+                    <a href="portfolio.html">作品集</a>
+                    <a href="contact.html">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+.contact-page {
+    padding-top: 120px;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+}
+
+.contact-info h3 {
+    color: var(--text-primary);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.contact-methods {
+    margin-bottom: 40px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: rgba(94, 114, 139, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.contact-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-item .label {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.contact-item .value {
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.qr-code-section {
+    padding: 25px 0;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.qr-code img {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.qr-code-section p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+.social-links h4 {
+    color: var(--text-primary);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.social-icon:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+[data-theme="dark"] .social-icon {
+    color: #a0b0c0;
+    border-color: #a0b0c0;
+}
+
+[data-theme="dark"] .social-icon:hover {
+    background-color: #a0b0c0;
+    color: #111115;
+}
+
+.contact-form h3 {
+    color: var(--text-primary);
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.contact-form form {
+    padding: 40px 0;
+}
+
+@media (max-width: 768px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .contact-form form {
+        padding: 30px 20px;
+    }
+    
+    .contact-info h3,
+    .contact-form h3 {
+        font-size: 24px;
+    }
+}
+</style>
